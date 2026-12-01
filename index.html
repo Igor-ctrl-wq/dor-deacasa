@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dor de acasă – Produse moldovenești</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Dor de <span>acasă</span></a>
+    <nav>
+      <a href="#produse">Produse</a>
+      <a href="#livrare">Livrare</a>
+      <a href="#comanda">Cum comand</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="ordersLink">Comenzile mele</a>
+    </nav>
+    <input class="search" id="search" type="search" placeholder="Caută produs…" aria-label="Caută produs">
+    <button class="cart-btn" id="cartBtn" aria-label="Deschide coșul">🛒 <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Gustul Moldovei, direct la tine acasă</h1>
+    <p>Produse autentice moldovenești pentru diaspora: dulciuri, conserve, ceaiuri, miere și multe altele, livrate în mai multe țări.</p>
+    <a class="btn" href="#produse">Vezi produsele</a>
+    <a class="btn ghost" href="#livrare">Verifică livrarea</a>
+  </div>
+</section>
+
+<section id="produse">
+  <div class="wrap">
+    <h2>Produsele noastre</h2>
+    <p class="sub">Alege categoria sau caută direct produsul dorit.</p>
+    <input id="searchProd" type="search" placeholder="🔍 Caută după numele produsului…" aria-label="Caută după numele produsului" style="max-width:420px;margin-bottom:16px">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="livrare" style="background:#fff">
+  <div class="wrap">
+    <h2>Livrare</h2>
+    <p class="sub">Costurile și termenele sunt orientative. Transportul este gratuit peste pragul indicat.</p>
+    <div class="box tbl-wrap">
+      <table>
+        <thead><tr><th>Țara</th><th>Orașe</th><th>Cost</th><th>Gratuit peste</th><th>Timp estimat</th></tr></thead>
+        <tbody id="zoneBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="comanda">
+  <div class="wrap info">
+    <div class="box">
+      <h2>Cum comand?</h2>
+      <ol class="steps" style="margin-top:14px">
+        <li>Alege produsele și adaugă-le în coș.</li>
+        <li>Verifică coșul și apasă „Continuă spre comandă”.</li>
+        <li>Completează datele de contact și adresa de livrare.</li>
+        <li>Te contactăm pentru confirmare, apoi expediem comanda.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h2>Plată</h2>
+      <p class="sub" style="margin-bottom:10px">Acceptăm:</p>
+      <ul style="margin:0;padding-left:20px">
+        <li>Ramburs la livrare (unde este disponibil)</li>
+        <li>Transfer bancar</li>
+        <li>Card online (în curând)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#fff">
+  <div class="wrap info">
+    <div class="box">
+      <h2>Contact</h2>
+      <p>📧 <a href="mailto:contact@dordeacasa.md">contact@dordeacasa.md</a></p>
+      <p>📞 <a href="tel:+37300000000">+373 00 000 000</a></p>
+      <p class="meta">Luni – Vineri, 09:00 – 18:00 (ora Chișinăului)</p>
+    </div>
+    <div class="box">
+      <h2>Întrebări frecvente</h2>
+      <p><strong>Pot trimite cadouri?</strong><br>Da, la cerere includem un bilet cadou.</p>
+      <p><strong>Ce fac dacă produsul ajunge deteriorat?</strong><br>Ne scrie în 48 de ore cu fotografii și rezolvăm imediat.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- Coș -->
+<div class="overlay" id="cartOv">
+  <div class="panel">
+    <button class="close" data-close aria-label="Închide">×</button>
+    <h2>Coșul tău</h2>
+    <div id="cartItems"></div>
+    <div class="totals" id="totals"></div>
+    <button class="btn full" id="toCheckout">Continuă spre comandă</button>
+  </div>
+</div>
+
+<!-- Comandă -->
+<div class="overlay" id="checkoutOv">
+  <div class="panel">
+    <button class="close" data-close aria-label="Închide">×</button>
+    <h2>Finalizează comanda</h2>
+    <form id="orderForm" novalidate>
+      <div class="two">
+        <label>Nume și prenume<input name="nume" required autocomplete="name"></label>
+        <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <div class="two">
+        <label>Țara de livrare
+          <select name="tara" id="fCountry" required></select>
+        </label>
+        <label>Orașul
+          <select name="oras" id="fCity" required><option value="">—</option></select>
+        </label>
+      </div>
+      <label>Adresa completă (stradă, nr., bloc, apartament)<input name="adresa" required autocomplete="street-address"></label>
+      <div class="two">
+        <label>Cod poștal<input name="cod" autocomplete="postal-code"></label>
+        <label>Metoda de plată
+          <select name="plata" required>
+            <option>Ramburs la livrare</option>
+            <option>Transfer bancar</option>
+            <option>Card (la confirmare)</option>
+          </select>
+        </label>
+      </div>
+      <label>Observații<textarea name="obs" rows="2" placeholder="Ex: cadou, ora preferată de livrare…"></textarea></label>
+      <div class="totals" id="sumBox"></div>
+      <button class="btn full" type="submit">Trimite comanda</button>
+    </form>
+  </div>
+</div>
+
+<!-- Confirmare -->
+<div class="overlay" id="doneOv">
+  <div class="panel" style="text-align:center">
+    <button class="close" data-close aria-label="Închide">×</button>
+    <div style="font-size:3rem">🎉</div>
+    <h2>Mulțumim!</h2>
+    <p id="doneText"></p>
+    <button class="btn full" data-close>Continuă cumpărăturile</button>
+  </div>
+</div>
+
+<!-- Comenzile mele -->
+<div class="overlay" id="ordersOv">
+  <div class="panel">
+    <button class="close" data-close aria-label="Închide">×</button>
+    <h2>Comenzile mele</h2>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
